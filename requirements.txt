@@ -1,0 +1,6 @@
+PySide6
+Pillow
+imagehash
+numpy
+pillow-heif
+pillow-jxl-plugin
