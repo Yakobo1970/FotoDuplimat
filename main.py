@@ -1,5 +1,5 @@
+import multiprocessing
 import sys
-from pathlib import Path
 
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QIcon, QPixmap
@@ -11,8 +11,8 @@ from gui.main_window import APP_DATA_DIR, DB_PATH, MainWindow
 from gui.theme import apply_theme
 from gui.widgets.startup_dialog import StartupChoiceDialog
 from i18n import set_language, tr
+from paths import ASSETS_DIR
 
-ASSETS_DIR = Path(__file__).resolve().parent / "assets"
 ICON_PATH = ASSETS_DIR / "icon.ico"
 LOGO_PATH = ASSETS_DIR / "logo.png"
 
@@ -62,4 +62,9 @@ def main():
 
 
 if __name__ == "__main__":
+    # Noetig, damit ein per PyInstaller gebautes .exe unter Windows beim Spawnen
+    # der ProcessPoolExecutor-Worker (siehe engine/scanner.py) nicht versucht,
+    # die ganze App-GUI erneut zu starten -- ohne das wuerde jeder Scan-Worker
+    # rekursiv ein neues Hauptfenster oeffnen statt nur zu hashen.
+    multiprocessing.freeze_support()
     main()

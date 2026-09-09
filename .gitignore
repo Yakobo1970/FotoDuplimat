@@ -4,7 +4,7 @@ __pycache__/
 *.pyo
 build/
 dist/
-*.spec
+dist_installer/
 *.db
 *.db-wal
 *.db-shm

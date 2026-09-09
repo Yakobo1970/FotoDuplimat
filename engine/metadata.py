@@ -5,11 +5,11 @@ import subprocess
 import sys
 import threading
 from datetime import datetime
-from pathlib import Path
 
 from i18n import tr
+from paths import ASSETS_DIR
 
-EXIFTOOL_PATH = Path(__file__).resolve().parent.parent / "assets" / "exiftool" / "exiftool.exe"
+EXIFTOOL_PATH = ASSETS_DIR / "exiftool" / "exiftool.exe"
 
 DATE_FORMAT = "%Y:%m:%d %H:%M:%S"
 
