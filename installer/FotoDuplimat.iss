@@ -12,7 +12,7 @@
 ;   "C:\Program Files\Inno Setup 7\ISCC.exe" installer\FotoDuplimat.iss
 
 #define AppName "FotoDuplimat"
-#define AppVersion "0.1.0"
+#define AppVersion "0.1.1"
 #define AppPublisher "yakobo1970"
 #define AppURL "https://www.undabtanzbar.de/software/"
 #define AppExeName "FotoDuplimat.exe"

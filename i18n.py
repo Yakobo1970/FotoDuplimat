@@ -93,7 +93,11 @@ TRANSLATIONS = {
         "Fehler beim Scannen:\n{message}": "Error while scanning:\n{message}",
         "Wird untersucht: {name}": "Examining: {name}",
         "Keine Bilder markiert.": "No pictures marked.",
-        "{n} Datei(en) endgültig löschen?": "Permanently delete {n} file(s)?",
+        "{n} Datei(en) in den Papierkorb verschieben?": "Move {n} file(s) to the Recycle Bin?",
+        "{n} Datei(en) konnten nicht in den Papierkorb verschoben werden "
+        "(in der App trotzdem als gelöscht markiert):\n{errors}":
+            "{n} file(s) could not be moved to the Recycle Bin "
+            "(still marked as deleted in the app):\n{errors}",
         "Einige Dateien konnten nicht umbenannt werden:\n{errors}": "Some files could not be renamed:\n{errors}",
         "Zielordner wählen": "Choose target folder",
         "Einige Dateien konnten nicht verschoben werden:\n{errors}": "Some files could not be moved:\n{errors}",
@@ -201,8 +205,8 @@ TRANSLATIONS = {
         "Mausrad-Klick markiert das aktuelle Bild, genau wie im Hauptfenster.":
             "A wheel-click marks the current picture, just like in the main window.",
         "Globale Aktionen": "Global actions",
-        "\"Markierte löschen\" entfernt die markierten Dateien endgültig von der Festplatte (mit Rückfrage).":
-            "\"Delete marked\" permanently removes the marked files from disk (with a confirmation prompt).",
+        "\"Markierte löschen\" verschiebt die markierten Dateien in den Windows-Papierkorb (mit Rückfrage) — bei Bedarf von dort wiederherstellbar.":
+            "\"Delete marked\" moves the marked files to the Windows Recycle Bin (with a confirmation prompt) — recoverable from there if needed.",
         "\"Markierte umbenennen\" öffnet den Umbenennen-Dialog: fester Name (bei einer Datei) oder ein "
         "Muster aus Präfix, altem Dateinamen, fortlaufender Nummerierung und Suffix. Einstellungen und "
         "die nächste Nummer werden gemerkt.":
@@ -382,9 +386,10 @@ TRANSLATIONS = {
             "Warning: this group is now fully marked (red in the list) "
             "— deleting would leave no picture there.",
         "Achtung: Bei {n} Gruppe(n) sind ALLE Bilder markiert — dort würde "
-        "kein Bild übrig bleiben.\n\nTrotzdem {count} Datei(en) endgültig löschen?":
+        "kein Bild übrig bleiben.\n\nTrotzdem {count} Datei(en) in den "
+        "Papierkorb verschieben?":
             "Warning: {n} group(s) have ALL pictures marked — no picture would remain there."
-            "\n\nDelete {count} file(s) permanently anyway?",
+            "\n\nMove {count} file(s) to the Recycle Bin anyway?",
     },
     "fr": {
         "Bereit.": "Prêt.",
@@ -453,7 +458,11 @@ TRANSLATIONS = {
         "Fehler beim Scannen:\n{message}": "Erreur pendant l'analyse :\n{message}",
         "Wird untersucht: {name}": "Examen en cours : {name}",
         "Keine Bilder markiert.": "Aucune image sélectionnée.",
-        "{n} Datei(en) endgültig löschen?": "Supprimer définitivement {n} fichier(s) ?",
+        "{n} Datei(en) in den Papierkorb verschieben?": "Déplacer {n} fichier(s) vers la corbeille ?",
+        "{n} Datei(en) konnten nicht in den Papierkorb verschoben werden "
+        "(in der App trotzdem als gelöscht markiert):\n{errors}":
+            "{n} fichier(s) n'ont pas pu être déplacés vers la corbeille "
+            "(marqués comme supprimés dans l'application malgré tout) :\n{errors}",
         "Einige Dateien konnten nicht umbenannt werden:\n{errors}":
             "Certains fichiers n'ont pas pu être renommés :\n{errors}",
         "Zielordner wählen": "Choisir le dossier de destination",
@@ -566,9 +575,9 @@ TRANSLATIONS = {
         "Mausrad-Klick markiert das aktuelle Bild, genau wie im Hauptfenster.":
             "Un clic molette sélectionne l'image actuelle, tout comme dans la fenêtre principale.",
         "Globale Aktionen": "Actions globales",
-        "\"Markierte löschen\" entfernt die markierten Dateien endgültig von der Festplatte (mit Rückfrage).":
-            "« Supprimer la sélection » supprime définitivement les fichiers sélectionnés du disque "
-            "(avec confirmation).",
+        "\"Markierte löschen\" verschiebt die markierten Dateien in den Windows-Papierkorb (mit Rückfrage) — bei Bedarf von dort wiederherstellbar.":
+            "« Supprimer la sélection » déplace les fichiers sélectionnés vers la corbeille Windows "
+            "(avec confirmation) — récupérables depuis celle-ci si besoin.",
         "\"Markierte umbenennen\" öffnet den Umbenennen-Dialog: fester Name (bei einer Datei) oder ein "
         "Muster aus Präfix, altem Dateinamen, fortlaufender Nummerierung und Suffix. Einstellungen und "
         "die nächste Nummer werden gemerkt.":
@@ -750,8 +759,9 @@ TRANSLATIONS = {
             "Attention : ce groupe est maintenant entièrement sélectionné (en rouge dans la liste) "
             "— la suppression n'y laisserait aucune image.",
         "Achtung: Bei {n} Gruppe(n) sind ALLE Bilder markiert — dort würde "
-        "kein Bild übrig bleiben.\n\nTrotzdem {count} Datei(en) endgültig löschen?":
+        "kein Bild übrig bleiben.\n\nTrotzdem {count} Datei(en) in den "
+        "Papierkorb verschieben?":
             "Attention : {n} groupe(s) ont TOUTES les images sélectionnées — aucune image "
-            "n'y resterait.\n\nSupprimer quand même {count} fichier(s) définitivement ?",
+            "n'y resterait.\n\nDéplacer quand même {count} fichier(s) vers la corbeille ?",
     },
 }

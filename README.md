@@ -10,7 +10,7 @@ Website: https://www.undabtanzbar.de/software/ - GitHub: https://github.com/yako
 ## Download
 
 Fertiger Windows-Installer (kein separates Python noetig):
-[**FotoDuplimat-0.1.0-Setup.exe**](https://github.com/Yakobo1970/FotoDuplimat/releases/latest)
+[**Neueste Version herunterladen**](https://github.com/Yakobo1970/FotoDuplimat/releases/latest)
 
 Installiert pro Benutzer (keine Admin-Rechte noetig) nach
 `%LOCALAPPDATA%\Programs\FotoDuplimat`.

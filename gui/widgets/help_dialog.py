@@ -49,7 +49,7 @@ HELP_SECTIONS = [
         "Mausrad-Klick markiert das aktuelle Bild, genau wie im Hauptfenster.",
     ]),
     ("Globale Aktionen", [
-        "\"Markierte löschen\" entfernt die markierten Dateien endgültig von der Festplatte (mit Rückfrage).",
+        "\"Markierte löschen\" verschiebt die markierten Dateien in den Windows-Papierkorb (mit Rückfrage) — bei Bedarf von dort wiederherstellbar.",
         "\"Markierte umbenennen\" öffnet den Umbenennen-Dialog: fester Name (bei einer Datei) oder ein Muster aus Präfix, altem Dateinamen, fortlaufender Nummerierung und Suffix. Einstellungen und die nächste Nummer werden gemerkt.",
         "\"Markierte verschieben\" verschiebt die markierten Dateien in einen gewählten Zielordner.",
         "\"Metadaten der Markierten ändern…\" zeigt die bei den markierten Dateien bereits vorhandenen Personen/Orte an und trägt Aufnahmedatum, Personen und/oder Orte bei allen markierten Dateien auf einmal ein. Unveränderte Einträge werden nicht angetastet — nur \"+X\", \"Umbenennen…\" und \"Entfernen\" wirken sich auf die jeweils betroffenen Dateien aus. Praktisch in Kombination mit \"Alle Bilder dieses Ordners de-/markieren\": erst den Ordner markieren, dann gemeinsam den Ort/die Personen eintragen oder korrigieren.",

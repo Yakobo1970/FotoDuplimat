@@ -4,6 +4,8 @@ import subprocess
 import time
 from pathlib import Path
 
+from send2trash import send2trash
+
 from PySide6.QtCore import QByteArray, Qt, QTimer
 from PySide6.QtGui import QActionGroup, QColor
 from PySide6.QtWidgets import (
@@ -1048,28 +1050,42 @@ class MainWindow(QMainWindow):
                 self, "FotoDuplimat",
                 tr(
                     "Achtung: Bei {n} Gruppe(n) sind ALLE Bilder markiert — dort würde "
-                    "kein Bild übrig bleiben.\n\nTrotzdem {count} Datei(en) endgültig löschen?",
+                    "kein Bild übrig bleiben.\n\nTrotzdem {count} Datei(en) in den "
+                    "Papierkorb verschieben?",
                     n=len(self._fully_marked_group_ids), count=len(self.marked_file_ids),
                 ),
                 QMessageBox.Yes | QMessageBox.No, QMessageBox.No,
             )
         else:
             reply = QMessageBox.question(
-                self, "FotoDuplimat", tr("{n} Datei(en) endgültig löschen?", n=len(self.marked_file_ids))
+                self, "FotoDuplimat",
+                tr("{n} Datei(en) in den Papierkorb verschieben?", n=len(self.marked_file_ids)),
             )
         if reply != QMessageBox.Yes:
             return
+        errors = []
         for file_id in list(self.marked_file_ids):
             file_row = self.db.get_file(file_id)
-            try:
-                Path(file_row["path"]).unlink(missing_ok=True)
-            except OSError:
-                pass
+            path = Path(file_row["path"])
+            if path.exists():
+                try:
+                    send2trash(str(path))
+                except OSError as exc:
+                    errors.append(f"{path.name}: {exc}")
             self.db.set_file_status(file_id, "deleted")
             self.db.remove_file_from_groups(file_id)
         for gid in self.db.prune_undersized_groups():
             self._touched_group_ids.discard(gid)
             self._fully_marked_group_ids.discard(gid)
+        if errors:
+            QMessageBox.warning(
+                self, "FotoDuplimat",
+                tr(
+                    "{n} Datei(en) konnten nicht in den Papierkorb verschoben werden "
+                    "(in der App trotzdem als gelöscht markiert):\n{errors}",
+                    n=len(errors), errors="\n".join(errors),
+                ),
+            )
         # Marked-Flag auch fuer die geloeschten Dateien selbst zuruecksetzen -- sonst
         # wuerden sie nach einem Neustart (obwohl geloescht, aber wie gewohnt als Karte
         # sichtbar) wieder faelschlich als "markiert" erscheinen.
