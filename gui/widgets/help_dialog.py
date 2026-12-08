@@ -1,10 +1,15 @@
-from PySide6.QtCore import Qt
+from PySide6.QtCore import Qt, QUrl
+from PySide6.QtGui import QDesktopServices
 from PySide6.QtWidgets import (
-    QDialog, QDialogButtonBox, QLabel, QTextBrowser, QVBoxLayout,
+    QDialog, QDialogButtonBox, QHBoxLayout, QLabel, QPushButton, QTextBrowser, QVBoxLayout,
 )
 
 from i18n import tr
 from version import APP_VERSION
+
+WEBSITE_URL = "https://www.undabtanzbar.de"
+DONATE_URL = "https://paypal.me/yakobo"
+GITHUB_URL = "https://github.com/Yakobo1970"
 
 HELP_SECTIONS = [
     ("Ordner & Suche", [
@@ -46,6 +51,7 @@ HELP_SECTIONS = [
     ("Zoom-Fenster", [
         "Mausrad zoomt, Ziehen mit der linken Maustaste verschiebt den Ausschnitt.",
         "Rechtsklick + Mausrad wechselt zum nächsten/vorherigen Bild der Gruppe — Zoom und Bildausschnitt bleiben dabei erhalten (bei kleineren Duplikaten entsprechend stärker vergrößert, für den direkten Vergleich).",
+        "Dasselbe geht per Linksklick auf die Knöpfe \"<\" und \">\" neben \"Bild x von y\" oder mit den Cursortasten links/rechts. Am Ende der Gruppe geht es wieder von vorn los.",
         "Mausrad-Klick markiert das aktuelle Bild, genau wie im Hauptfenster.",
     ]),
     ("Globale Aktionen", [
@@ -62,6 +68,7 @@ HELP_SECTIONS = [
         "Sprache: Deutsch, English oder Français (wird nach einem Neustart vollständig übernommen).",
         "Darstellung: Dunkel oder Hell, wechselt sofort.",
         "\"Gespeicherte Namen verwalten…\" bearbeitet nur die interne Vorschlagsliste für \"+ Person\"/\"+ Ort\" — nicht die Bilddateien selbst. Praktisch, um einen bereits korrigierten, veralteten Namen aus den künftigen Vorschlägen zu entfernen, damit er nicht versehentlich wieder ausgewählt wird.",
+        "Hilfe → \"Nach Updates suchen\": FotoDuplimat fragt höchstens einmal am Tag bei GitHub nach, ob es eine neue Version gibt (dabei wird nur die Versionsnummer abgefragt, nichts von Ihren Fotos oder Daten übertragen). Gibt es eine, erscheint rechts in der Statusleiste ein grüner Knopf mit Download-Link; die Funktion lässt sich dort abschalten.",
     ]),
     ("Unterstützte Formate", [
         "JPG, PNG, GIF, BMP, TIFF, PCX, PSD sowie die neueren Formate WebP, JXL, HEIC/HEIF.",
@@ -122,10 +129,14 @@ class AboutDialog(QDialog):
         credit.setWordWrap(True)
         layout.addWidget(credit)
 
-        links = QLabel(
-            '<a href="https://www.undabtanzbar.de">www.undabtanzbar.de</a> · '
-            '<a href="https://github.com/Yakobo1970">github.com/Yakobo1970</a>'
-        )
+        support = QLabel(tr(
+            "FotoDuplimat ist kostenlos. Wer die Entwicklung unterstützen möchte, kann über "
+            "den Knopf unten eine kleine Spende per PayPal schicken – vielen Dank!"
+        ))
+        support.setWordWrap(True)
+        layout.addWidget(support)
+
+        links = QLabel(f'<a href="{GITHUB_URL}">github.com/Yakobo1970</a>')
         links.setTextFormat(Qt.RichText)
         links.setOpenExternalLinks(True)
         layout.addWidget(links)
@@ -134,6 +145,19 @@ class AboutDialog(QDialog):
         tech.setStyleSheet("font-size: 10px; color: #888;")
         layout.addWidget(tech)
 
-        buttons = QDialogButtonBox(QDialogButtonBox.Ok)
-        buttons.accepted.connect(self.accept)
-        layout.addWidget(buttons)
+        buttons = QHBoxLayout()
+        self.donate_btn = QPushButton("♥  " + tr("Spenden via PayPal"))
+        self.donate_btn.setToolTip(DONATE_URL)
+        self.donate_btn.setStyleSheet("QPushButton { padding: 6px 14px; font-weight: bold; }")
+        self.donate_btn.clicked.connect(lambda: QDesktopServices.openUrl(QUrl(DONATE_URL)))
+        self.web_btn = QPushButton("www.undabtanzbar.de")
+        self.web_btn.setToolTip(WEBSITE_URL)
+        self.web_btn.clicked.connect(lambda: QDesktopServices.openUrl(QUrl(WEBSITE_URL)))
+        close_btn = QPushButton(tr("Schließen"))
+        close_btn.setDefault(True)
+        close_btn.clicked.connect(self.accept)
+        buttons.addWidget(self.donate_btn)
+        buttons.addWidget(self.web_btn)
+        buttons.addStretch(1)
+        buttons.addWidget(close_btn)
+        layout.addLayout(buttons)

@@ -6,11 +6,11 @@ from pathlib import Path
 
 from send2trash import send2trash
 
-from PySide6.QtCore import QByteArray, Qt, QTimer
-from PySide6.QtGui import QActionGroup, QColor
+from PySide6.QtCore import QByteArray, Qt, QTimer, QUrl
+from PySide6.QtGui import QActionGroup, QColor, QDesktopServices
 from PySide6.QtWidgets import (
     QApplication, QDialog, QDialogButtonBox, QFileDialog, QHBoxLayout, QHeaderView,
-    QInputDialog, QLabel, QListWidget, QMainWindow, QMessageBox,
+    QInputDialog, QLabel, QListWidget, QMainWindow, QMenu, QMessageBox,
     QProgressBar, QProgressDialog, QPushButton, QScrollArea, QSlider, QSpinBox, QSplitter,
     QStatusBar, QTableWidget, QTableWidgetItem, QVBoxLayout, QWidget,
 )
@@ -20,6 +20,7 @@ from engine.formatting import format_bytes
 from engine.metadata import read_metadata, write_metadata
 from engine.scanner import ScanWorker, THRESHOLD_LEVELS
 from gui.theme import DANGER_ROW_COLORS, TOUCHED_ROW_COLORS, apply_theme
+from gui.update_check import RELEASES_URL, UpdateChecker
 from gui.widgets.help_dialog import AboutDialog, HelpDialog
 from gui.widgets.image_card import ImageCard
 from gui.widgets.image_viewer import ImageViewerWindow
@@ -98,10 +99,17 @@ class MainWindow(QMainWindow):
         self._group_reload_timer.timeout.connect(self._flush_group_reload)
         self._did_restore_layout = False
 
+        # Vor _build_ui(): Menue und Statusleiste greifen schon darauf zu.
+        self.updates = UpdateChecker(self.db, self)
+        self.updates.found.connect(self._on_update_found)
+        self._new_version = ""
+
         self._build_ui()
         self._load_roots()
         self._update_sort_indicator()
         self._reload_groups(force_resort=True)  # Startzustand: einmal nach der gewaehlten Standardsortierung anzeigen
+        # Erst kurz nach dem Start pruefen, damit der Fensteraufbau nicht warten muss.
+        QTimer.singleShot(3000, self.updates.start)
 
     # ---------------- UI-Aufbau ----------------
     def _build_ui(self):
@@ -127,6 +135,14 @@ class MainWindow(QMainWindow):
 
         self.setStatusBar(QStatusBar())
         self.statusBar().showMessage(tr("Bereit."))
+        # Gruener Knopf rechts in der Statusleiste, sobald es eine neuere Version gibt.
+        self.btn_update = QPushButton("")
+        self.btn_update.setStyleSheet(
+            "QPushButton { background: #2f7d46; color: white; font-weight: bold; padding: 2px 10px; }"
+        )
+        self.btn_update.setVisible(False)
+        self.btn_update.clicked.connect(self._update_menu)
+        self.statusBar().addPermanentWidget(self.btn_update)
 
     def _build_menu(self):
         settings_menu = self.menuBar().addMenu(tr("Einstellungen"))
@@ -161,6 +177,12 @@ class MainWindow(QMainWindow):
         help_menu = self.menuBar().addMenu(tr("Hilfe"))
         guide_action = help_menu.addAction(tr("Anleitung"))
         guide_action.triggered.connect(self._open_help_dialog)
+        help_menu.addSeparator()
+        self.act_updates = help_menu.addAction(tr("Nach Updates suchen"))
+        self.act_updates.setCheckable(True)
+        self.act_updates.setChecked(self.updates.enabled())
+        self.act_updates.setToolTip(tr("Einmal am Tag auf GitHub nachsehen, ob es eine neue Version gibt"))
+        self.act_updates.toggled.connect(self._toggle_updates)
         about_action = help_menu.addAction(tr("Über FotoDuplimat…"))
         about_action.triggered.connect(self._open_about_dialog)
 
@@ -181,6 +203,32 @@ class MainWindow(QMainWindow):
 
     def _open_about_dialog(self):
         AboutDialog(self).exec()
+
+    def _toggle_updates(self, on):
+        self.updates.set_enabled(on)
+        if on:
+            self.updates.start(force=True)
+        else:
+            self.btn_update.setVisible(False)
+
+    def _on_update_found(self, version):
+        self._new_version = version
+        self.btn_update.setText(tr("Update {v} verfügbar", v=version))
+        self.btn_update.setToolTip(
+            tr("Version {v} steht auf GitHub bereit – klicken für Download", v=version)
+        )
+        self.btn_update.setVisible(True)
+
+    def _update_menu(self):
+        menu = QMenu(self)
+        menu.addAction(tr("Download-Seite öffnen"), lambda: QDesktopServices.openUrl(QUrl(RELEASES_URL)))
+        menu.addAction(tr("Diese Version ausblenden"), self._skip_update_version)
+        menu.addAction(tr("Nicht mehr nach Updates suchen"), lambda: self.act_updates.setChecked(False))
+        menu.exec(self.btn_update.mapToGlobal(self.btn_update.rect().bottomLeft()))
+
+    def _skip_update_version(self):
+        self.updates.skip(self._new_version)
+        self.btn_update.setVisible(False)
 
     def _change_language(self, code):
         set_language(code)

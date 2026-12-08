@@ -15,6 +15,13 @@ Fertiger Windows-Installer (kein separates Python noetig):
 Installiert pro Benutzer (keine Admin-Rechte noetig) nach
 `%LOCALAPPDATA%\Programs\FotoDuplimat`.
 
+**Hinweis zu Virenscannern:** Die EXE ist mit PyInstaller gebaut und (noch)
+nicht code-signiert. Solche Programme loesen bei einzelnen Scannern (z. B.
+Avira) gelegentlich einen Fehlalarm aus. Der komplette Quellcode liegt in
+diesem Repository, der Installer laesst sich mit den Anleitungen unten selbst
+nachbauen. Bei einem Fehlalarm bitte das betroffene Programm beim jeweiligen
+Hersteller als Fehlalarm melden und in der Quarantaene wiederherstellen.
+
 ## Entstehung
 
 Dieses Projekt ist in enger Zusammenarbeit mit **Claude (Anthropic)**
@@ -69,8 +76,17 @@ zweite Werkzeug einer kleinen Foto-Werkzeug-Serie, nach FotoRepomat.
 
 ### Sonstiges
 
+- Zoom-Fenster: durch die Bilder einer Gruppe blaettern per Rechtsklick +
+  Mausrad, per Linksklick auf "<" / ">" neben "Bild x von y" oder mit den
+  Cursortasten links/rechts - Zoom und Ausschnitt bleiben dabei erhalten
+- "Markierte loeschen" verschiebt in den Windows-Papierkorb (kein
+  endgueltiges Loeschen)
 - "Quellordner oeffnen" direkt aus der Bildkarte, mit automatischer
   Auswahl der Datei im Windows-Explorer
+- Update-Pruefung: hoechstens einmal am Tag fragt die App bei GitHub nach
+  einer neueren Version (nur die Versionsnummer, abschaltbar unter
+  Hilfe -> "Nach Updates suchen"); eine neue Version zeigt ein gruener
+  Knopf in der Statusleiste
 - Hell/Dunkel-Theme, mehrsprachig (Deutsch/Englisch/Franzoesisch)
 
 ## Unterstuetzte Formate
@@ -103,7 +119,7 @@ python main.py
 
 ```bash
 pip install pyinstaller
-pyinstaller --noconfirm FotoDuplimat.spec
+python -m PyInstaller --noconfirm FotoDuplimat.spec
 ```
 
 Erzeugt `dist/FotoDuplimat/`. Daraus baut Inno Setup 7

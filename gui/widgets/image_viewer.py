@@ -1,7 +1,7 @@
 from pathlib import Path
 
 from PySide6.QtCore import Qt, QRectF, Signal
-from PySide6.QtGui import QPainter
+from PySide6.QtGui import QKeySequence, QPainter, QShortcut
 from PySide6.QtWidgets import (
     QCheckBox, QGraphicsScene, QGraphicsView, QHBoxLayout, QLabel,
     QPushButton, QVBoxLayout, QWidget,
@@ -70,7 +70,8 @@ class ZoomableGraphicsView(QGraphicsView):
 
 class ImageViewerWindow(QWidget):
     """Freistehendes, frei skalierbares Zoom-Fenster fuer ein Bild aus einer
-    Treffergruppe. Rechtsklick+Rad blaettert durch die Gruppe, wobei Zoom und
+    Treffergruppe. Rechtsklick+Rad, die Knoepfe "<" / ">" neben dem Bildzaehler
+    oder die Cursortasten links/rechts blaettern durch die Gruppe, wobei Zoom und
     Bildausschnitt erhalten bleiben."""
 
     def __init__(self, main_window, file_rows, start_index, group_id, parent=None):
@@ -100,6 +101,17 @@ class ImageViewerWindow(QWidget):
         self.info_label.setWordWrap(True)
         side.addWidget(self.info_label)
 
+        # "<  Bild x von y  >": Linksklick wechselt wie Rechtsklick+Mausrad.
+        nav_row = QHBoxLayout()
+        self.prev_btn = self._make_nav_button("<", tr("Vorheriges Bild"), -1)
+        self.counter_label = QLabel()
+        self.counter_label.setAlignment(Qt.AlignCenter)
+        self.next_btn = self._make_nav_button(">", tr("Nächstes Bild"), 1)
+        nav_row.addWidget(self.prev_btn)
+        nav_row.addWidget(self.counter_label, stretch=1)
+        nav_row.addWidget(self.next_btn)
+        side.addLayout(nav_row)
+
         self.mark_checkbox = QCheckBox(tr("Markieren"))
         self.mark_checkbox.toggled.connect(self._on_mark_toggled)
         side.addWidget(self.mark_checkbox)
@@ -110,7 +122,10 @@ class ImageViewerWindow(QWidget):
 
         side.addStretch(1)
 
-        hint = QLabel(tr("Mausrad: Zoom · Rechtsklick + Mausrad: Bild wechseln · Mausrad-Klick: Markieren"))
+        hint = QLabel(tr(
+            "Mausrad: Zoom · Bild wechseln: Rechtsklick + Mausrad, < / > oder Cursortasten ←/→ · "
+            "Mausrad-Klick: Markieren"
+        ))
         hint.setWordWrap(True)
         hint.setStyleSheet("font-size: 10px; color: #888;")
         side.addWidget(hint)
@@ -120,7 +135,22 @@ class ImageViewerWindow(QWidget):
         side_container.setFixedWidth(220)
         outer.addWidget(side_container)
 
+        # QShortcut statt keyPressEvent: der Grafik-Ansicht gehoeren die Cursortasten sonst
+        # zum Scrollen (wirkungslos, solange das Bild nicht groesser als der Ausschnitt ist).
+        for key, direction in ((Qt.Key_Left, -1), (Qt.Key_Right, 1)):
+            shortcut = QShortcut(QKeySequence(key), self)
+            shortcut.activated.connect(lambda d=direction: self.switch_image(d))
+
         self._load_current(reset_view=True)
+
+    def _make_nav_button(self, text, tooltip, direction):
+        button = QPushButton(text)
+        button.setFixedWidth(30)
+        button.setToolTip(tooltip)
+        button.setFocusPolicy(Qt.NoFocus)
+        button.clicked.connect(lambda: self.switch_image(direction))
+        button.setEnabled(len(self.file_rows) > 1)
+        return button
 
     def showEvent(self, event):
         super().showEvent(event)
@@ -160,10 +190,12 @@ class ImageViewerWindow(QWidget):
         text = (
             f"{Path(row['path']).name}\n"
             f"{row['width']}×{row['height']}  ·  {format_bytes(row['size'])}\n"
-            f"{Path(row['path']).parent}\n\n"
-            f"{tr('Bild {current} von {total}', current=self.index + 1, total=len(self.file_rows))}"
+            f"{Path(row['path']).parent}"
         )
         self.info_label.setText(text)
+        self.counter_label.setText(
+            tr('Bild {current} von {total}', current=self.index + 1, total=len(self.file_rows))
+        )
 
     def switch_image(self, direction):
         if len(self.file_rows) < 2:

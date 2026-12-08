@@ -6,13 +6,14 @@
 ;
 ; Vor dem Bauen erst die .exe erzeugen (Konfiguration siehe FotoDuplimat.spec
 ; im Projekt-Wurzelverzeichnis):
-;   .venv\Scripts\pyinstaller.exe --noconfirm FotoDuplimat.spec
+;   .venv\Scripts\python.exe -m PyInstaller --noconfirm FotoDuplimat.spec
 ;
 ; Dann bauen (in dieser Datei rechtsklicken -> Compile, oder):
 ;   "C:\Program Files\Inno Setup 7\ISCC.exe" installer\FotoDuplimat.iss
 
 #define AppName "FotoDuplimat"
-#define AppVersion "0.1.1"
+; Muss zu version.py (APP_VERSION) passen.
+#define AppVersion "0.2.0"
 #define AppPublisher "yakobo1970"
 #define AppURL "https://www.undabtanzbar.de/software/"
 #define AppExeName "FotoDuplimat.exe"
@@ -25,6 +26,12 @@ AppPublisher={#AppPublisher}
 AppPublisherURL={#AppURL}
 AppSupportURL={#AppURL}
 AppUpdatesURL=https://github.com/Yakobo1970/FotoDuplimat/releases
+; Versionsinformationen der Setup.exe (ohne sie wirkt der Installer fuer Virenscanner anonym).
+VersionInfoVersion={#AppVersion}
+VersionInfoCompany={#AppPublisher}
+VersionInfoDescription={#AppName} Setup
+VersionInfoProductName={#AppName}
+VersionInfoCopyright=Copyright (c) 2026 yakobo1970
 DefaultDirName={localappdata}\Programs\{#AppName}
 DefaultGroupName={#AppName}
 DisableProgramGroupPage=yes

@@ -127,8 +127,36 @@ TRANSLATIONS = {
         "Nur dieses behalten": "Keep only this one",
         "Doppelklick zum Zoomen · Mausrad-Klick zum Markieren": "Double-click to zoom · Wheel-click to mark",
         "Bild {current} von {total}": "Image {current} of {total}",
-        "Mausrad: Zoom · Rechtsklick + Mausrad: Bild wechseln · Mausrad-Klick: Markieren":
-            "Wheel: zoom · Right-click + wheel: switch image · Wheel-click: mark",
+        "Mausrad: Zoom · Bild wechseln: Rechtsklick + Mausrad, < / > oder Cursortasten ←/→ · Mausrad-Klick: Markieren":
+            "Wheel: zoom · Switch image: right-click + wheel, < / > or cursor keys ←/→ · Wheel-click: mark",
+        "Vorheriges Bild":
+            "Previous picture",
+        "Nächstes Bild":
+            "Next picture",
+        "Nach Updates suchen":
+            "Check for updates",
+        "Einmal am Tag auf GitHub nachsehen, ob es eine neue Version gibt":
+            "Check GitHub once a day for a new version",
+        "Update {v} verfügbar":
+            "Update {v} available",
+        "Version {v} steht auf GitHub bereit – klicken für Download":
+            "Version {v} is available on GitHub – click to download",
+        "Download-Seite öffnen":
+            "Open download page",
+        "Diese Version ausblenden":
+            "Hide this version",
+        "Nicht mehr nach Updates suchen":
+            "Stop checking for updates",
+        "FotoDuplimat ist kostenlos. Wer die Entwicklung unterstützen möchte, kann über den Knopf unten eine kleine Spende per PayPal schicken – vielen Dank!":
+            "FotoDuplimat is free. If you would like to support its development, you can send a small donation via PayPal with the button below – thank you!",
+        "Spenden via PayPal":
+            "Donate via PayPal",
+        "Schließen":
+            "Close",
+        "Dasselbe geht per Linksklick auf die Knöpfe \"<\" und \">\" neben \"Bild x von y\" oder mit den Cursortasten links/rechts. Am Ende der Gruppe geht es wieder von vorn los.":
+            "The same works by left-clicking the \"<\" and \">\" buttons next to \"Image x of y\" or with the left/right cursor keys. At the end of the group it wraps around to the start.",
+        "Hilfe → \"Nach Updates suchen\": FotoDuplimat fragt höchstens einmal am Tag bei GitHub nach, ob es eine neue Version gibt (dabei wird nur die Versionsnummer abgefragt, nichts von Ihren Fotos oder Daten übertragen). Gibt es eine, erscheint rechts in der Statusleiste ein grüner Knopf mit Download-Link; die Funktion lässt sich dort abschalten.":
+            "Help → \"Check for updates\": FotoDuplimat asks GitHub at most once a day whether a new version exists (only the version number is requested; nothing about your photos or data is transmitted). If there is one, a green button with the download link appears on the right of the status bar; the feature can be switched off there.",
         "Hilfe": "Help",
         "Anleitung": "Guide",
         "Über FotoDuplimat…": "About FotoDuplimat…",
@@ -495,8 +523,36 @@ TRANSLATIONS = {
         "Nur dieses behalten": "Ne garder que celle-ci",
         "Doppelklick zum Zoomen · Mausrad-Klick zum Markieren": "Double-clic pour zoomer · Clic molette pour sélectionner",
         "Bild {current} von {total}": "Image {current} sur {total}",
-        "Mausrad: Zoom · Rechtsklick + Mausrad: Bild wechseln · Mausrad-Klick: Markieren":
-            "Molette : zoom · Clic droit + molette : changer d'image · Clic molette : sélectionner",
+        "Mausrad: Zoom · Bild wechseln: Rechtsklick + Mausrad, < / > oder Cursortasten ←/→ · Mausrad-Klick: Markieren":
+            "Molette : zoom · Changer d'image : clic droit + molette, < / > ou touches ←/→ · Clic molette : sélectionner",
+        "Vorheriges Bild":
+            "Image précédente",
+        "Nächstes Bild":
+            "Image suivante",
+        "Nach Updates suchen":
+            "Rechercher des mises à jour",
+        "Einmal am Tag auf GitHub nachsehen, ob es eine neue Version gibt":
+            "Vérifier une fois par jour sur GitHub s'il existe une nouvelle version",
+        "Update {v} verfügbar":
+            "Mise à jour {v} disponible",
+        "Version {v} steht auf GitHub bereit – klicken für Download":
+            "La version {v} est disponible sur GitHub – cliquer pour télécharger",
+        "Download-Seite öffnen":
+            "Ouvrir la page de téléchargement",
+        "Diese Version ausblenden":
+            "Masquer cette version",
+        "Nicht mehr nach Updates suchen":
+            "Ne plus rechercher les mises à jour",
+        "FotoDuplimat ist kostenlos. Wer die Entwicklung unterstützen möchte, kann über den Knopf unten eine kleine Spende per PayPal schicken – vielen Dank!":
+            "FotoDuplimat est gratuit. Pour soutenir son développement, vous pouvez envoyer un petit don via PayPal avec le bouton ci-dessous – merci !",
+        "Spenden via PayPal":
+            "Faire un don via PayPal",
+        "Schließen":
+            "Fermer",
+        "Dasselbe geht per Linksklick auf die Knöpfe \"<\" und \">\" neben \"Bild x von y\" oder mit den Cursortasten links/rechts. Am Ende der Gruppe geht es wieder von vorn los.":
+            "La même chose fonctionne par clic gauche sur les boutons « < » et « > » à côté de « Image x sur y » ou avec les flèches gauche/droite. À la fin du groupe, on repart du début.",
+        "Hilfe → \"Nach Updates suchen\": FotoDuplimat fragt höchstens einmal am Tag bei GitHub nach, ob es eine neue Version gibt (dabei wird nur die Versionsnummer abgefragt, nichts von Ihren Fotos oder Daten übertragen). Gibt es eine, erscheint rechts in der Statusleiste ein grüner Knopf mit Download-Link; die Funktion lässt sich dort abschalten.":
+            "Aide → « Rechercher des mises à jour » : FotoDuplimat demande au plus une fois par jour à GitHub s'il existe une nouvelle version (seul le numéro de version est demandé, rien de vos photos ni de vos données n'est transmis). S'il y en a une, un bouton vert avec le lien de téléchargement apparaît à droite dans la barre d'état ; la fonction peut y être désactivée.",
         "Hilfe": "Aide",
         "Anleitung": "Guide",
         "Über FotoDuplimat…": "À propos de FotoDuplimat…",
